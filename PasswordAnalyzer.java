@@ -13,14 +13,11 @@ public class PasswordAnalyzer {
 
         boolean checkAnother;
         do {
-            // Get password input
             System.out.print("Enter a password to check: ");
             String password = scanner.nextLine().trim();
 
-            // Store password in history
             passwordHistory.add(password);
 
-            // Initialize score
             int score = 0;
 
             // Check length
@@ -36,11 +33,14 @@ public class PasswordAnalyzer {
 
             for (int i = 0; i < password.length(); i++) {
                 char c = password.charAt(i);
-                if (c >= 'A' && c <= 'Z') hasUpper = true;
-                if (c >= 'a' && c <= 'z') hasLower = true;
-                if (c >= '0' && c <= '9') hasDigit = true;
-                if (!((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9'))) {
-                    hasSpecial = true;
+                if (c >= 'A' && c <= 'Z') {
+                    hasUpper = true;
+                } else if (c >= 'a' && c <= 'z') {
+                    hasLower = true;
+                } else if (c >= '0' && c <= '9') {
+                    hasDigit = true;
+                } else {
+                    hasSpecial = true; // anything else is special
                 }
             }
 
@@ -49,7 +49,7 @@ public class PasswordAnalyzer {
             if (hasDigit) score++;
             if (hasSpecial) score++;
 
-            // Print strength using complex if/else
+            // Strength rating
             if (score == 5) {
                 System.out.println("Strength: Strong");
             } else if (score >= 3) {
@@ -58,20 +58,20 @@ public class PasswordAnalyzer {
                 System.out.println("Strength: Weak");
             }
 
-            // Print score using switch statement
+            // Switch to print score
             switch(score) {
-                case 5:
-                    System.out.println("Score: 5/5");
+                case 5: 
+                    System.out.println("Score: 5/5"); 
                     break;
                 case 4:
-                case 3:
-                    System.out.println("Score: " + score + "/5");
+                case 3: 
+                    System.out.println("Score: " + score + "/5"); 
                     break;
-                default:
+                default: 
                     System.out.println("Score: " + score + "/5");
             }
 
-            // Print suggestions
+            // Suggestions
             System.out.println("Suggestions:");
             if (password.length() < 8) System.out.println("- Make it at least 8 characters long");
             if (!hasUpper) System.out.println("- Add uppercase letters");
@@ -80,7 +80,7 @@ public class PasswordAnalyzer {
             if (!hasSpecial) System.out.println("- Add special characters like ! @ # $");
             if (score == 5) System.out.println("Nice! Your password meets all requirements.");
 
-            // Random number example (required)
+            // Random number example
             int randNum = random.nextInt(100);
             System.out.println("Random number (example requirement): " + randNum);
 
